@@ -1,0 +1,11 @@
+<a href="/catalogue/<%= category.slug %>" class="category-card" aria-label="Browse <%= category.name %>">
+  <div class="category-card-image-wrap">
+    <img src="<%= category.image %>" alt="<%= category.name %>" class="category-card-image" loading="lazy">
+    <div class="category-card-overlay"></div>
+  </div>
+  <div class="category-card-body">
+    <h3 class="category-card-name"><%= category.name %></h3>
+    <p class="category-card-tagline"><%= category.tagline %></p>
+    <span class="category-card-link">Browse <%= category.shortName %> &rarr;</span>
+  </div>
+</a>

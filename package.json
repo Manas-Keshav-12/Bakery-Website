@@ -1,0 +1,25 @@
+{
+  "name": "bake-a-tude",
+  "version": "1.0.0",
+  "description": "Bake.A.Tude — Home Bakery in Hyderabad. EJS + Express + Vanilla JS website.",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node app.js"
+  },
+  "keywords": [
+    "bakery",
+    "hyderabad",
+    "cakes",
+    "ejs",
+    "express"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "nodemon": "^3.1.14"
+  }
+}

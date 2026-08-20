@@ -1,0 +1,43 @@
+/* ===== Category Page — Dark Premium ===== */
+
+.category-header {
+  background: var(--bg-surface);
+  padding: calc(var(--navbar-height) + var(--space-8)) 0 var(--space-7);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.category-section {
+  padding-top: var(--space-9);
+  background: var(--bg-base);
+}
+
+.category-empty {
+  text-align: center;
+  padding: var(--space-10) var(--space-3);
+  background: var(--bg-surface);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border-subtle);
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.category-empty p {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  font-weight: 300;
+  margin-bottom: var(--space-4);
+  line-height: 1.7;
+}
+
+/* ── Other Categories strip ── */
+.other-categories {
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.other-categories-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}

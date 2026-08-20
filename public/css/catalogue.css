@@ -1,0 +1,111 @@
+/* ===== Catalogue Page — Dark Premium ===== */
+
+/* ── Filter Bar ── */
+.catalogue-filter {
+  padding: var(--space-6) 0 var(--space-5);
+  background: var(--bg-base);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.catalogue-filter-buttons {
+  display: flex;
+  gap: var(--space-1);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 9px 22px;
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-btn);
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  transition:
+    background     0.22s ease,
+    border-color   0.22s ease,
+    color          0.22s ease;
+}
+
+.filter-btn:hover {
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+.filter-btn.active {
+  background: var(--accent-muted);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+/* ── Catalogue Section & Grid ── */
+.catalogue-section {
+  padding-top: var(--space-7);
+  background: var(--bg-base);
+}
+
+.catalogue-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-5);
+}
+
+/* ── Category Block ── */
+.catalogue-category-block {
+  margin-bottom: var(--space-10);
+  padding-bottom: var(--space-10);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.catalogue-category-block:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.catalogue-category-block.hidden {
+  display: none;
+}
+
+.catalogue-category-header {
+  text-align: center;
+  margin-bottom: var(--space-7);
+}
+
+.catalogue-category-title {
+  font-size: clamp(1.9rem, 3.5vw, 2.5rem);
+  margin-bottom: var(--space-1);
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.catalogue-category-desc {
+  color: var(--text-tertiary);
+  max-width: 580px;
+  margin: 0 auto var(--space-3);
+  font-size: 0.95rem;
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+.catalogue-category-link {
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: gap 0.2s ease, opacity 0.2s ease;
+}
+
+.catalogue-category-link:hover {
+  opacity: 0.75;
+  gap: 10px;
+}

@@ -1,0 +1,250 @@
+<%- include('partials/head', { title: title, page: page }) %>
+<%- include('partials/navbar') %>
+
+<!-- Hero Section with Carousel -->
+<section class="hero" id="hero">
+  <div class="hero-carousel" id="heroCarousel" aria-roledescription="carousel" aria-label="The Crumb Co. cake gallery">
+    <% heroImages.forEach(function(img, i) { %>
+    <div class="hero-slide<%= i === 0 ? ' active' : '' %>" data-index="<%= i %>" role="group" aria-roledescription="slide" aria-label="Slide <%= i + 1 %> of <%= heroImages.length %>">
+      <img src="<%= img %>" alt="The Crumb Co. cake <%= i + 1 %>" loading="<%= i === 0 ? 'eager' : 'lazy' %>">
+    </div>
+    <% }) %>
+    <div class="hero-carousel-overlay"></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-kicker">
+        <span class="hero-kicker-text">Home Bakery &nbsp;&middot;&nbsp; Hyderabad</span>
+      </div>
+
+      <!-- Word-reveal headline — each word wrapped for curtain animation -->
+      <h1 class="hero-headline" id="heroHeadline" aria-label="Beautiful cakes, made for meaningful moments.">
+        <span class="hero-word"><span class="hero-word-inner">Beautiful</span></span>
+        <span class="hero-word"><span class="hero-word-inner">cakes,</span></span>
+        <span class="hero-word"><span class="hero-word-inner">made</span></span>
+        <span class="hero-word"><span class="hero-word-inner">for</span></span>
+        <span class="hero-word"><span class="hero-word-inner">meaningful</span></span>
+        <span class="hero-word"><span class="hero-word-inner">moments.</span></span>
+      </h1>
+
+      <p class="hero-subtext">Explore cakes, desserts and custom creations from The Crumb Co. Find something you love, then send us an enquiry about availability and details.</p>
+
+      <div class="hero-buttons">
+        <a href="/catalogue" class="btn btn-primary btn-lg">Browse Catalogue</a>
+        <a href="https://wa.me/<%= bakery.whatsapp %>?text=Hi%20The%20Crumb%20Co.%2C%20I%20would%20like%20to%20enquire%20about%20your%20cakes." class="btn btn-whatsapp btn-lg" target="_blank" rel="noopener">
+          Send an Enquiry
+        </a>
+      </div>
+
+      <div class="hero-journey">
+        <span class="hero-journey-item">Browse</span>
+        <span class="hero-journey-arrow">&rarr;</span>
+        <span class="hero-journey-item">Enquire</span>
+        <span class="hero-journey-arrow">&rarr;</span>
+        <span class="hero-journey-item">Visit &amp; Pick Up</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Carousel Controls -->
+  <button class="carousel-btn carousel-prev" id="carouselPrev" aria-label="Previous slide">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 18l-6-6 6-6"/></svg>
+  </button>
+  <button class="carousel-btn carousel-next" id="carouselNext" aria-label="Next slide">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18l6-6-6-6"/></svg>
+  </button>
+
+  <!-- Carousel Indicators -->
+  <div class="carousel-indicators" id="carouselIndicators" role="tablist" aria-label="Carousel navigation">
+    <% heroImages.forEach(function(img, i) { %>
+    <button class="carousel-indicator<%= i === 0 ? ' active' : '' %>" data-index="<%= i %>" role="tab" aria-label="Go to slide <%= i + 1 %>" aria-selected="<%= i === 0 ? 'true' : 'false' %>"></button>
+    <% }) %>
+  </div>
+</section>
+
+<!-- Occasion Section -->
+<section class="occasions section" id="occasions">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-kicker">
+        <span class="kicker">Celebrations</span>
+        <div class="kicker-divider"><span class="kicker-diamond">◆</span></div>
+      </div>
+      <h2 class="section-title">What are you celebrating?</h2>
+      <p class="section-subtitle">Whatever the occasion, there's a cake for it.</p>
+    </div>
+    <div class="occasions-grid">
+      <% occasions.forEach(function(occ, i) { %>
+      <a href="<%= occ.link %>" class="occasion-card reveal" data-delay="<%= (i + 1) * 100 %>">
+        <div class="occasion-card-icon">
+          <% if (occ.icon === 'birthday-cake') { %>
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v3m-4 0a2 2 0 100-4 2 2 0 000 4zm8 0a2 2 0 100-4 2 2 0 000 4zM5 22h14a2 2 0 002-2V11a2 2 0 00-2-2H5a2 2 0 00-2 2v9a2 2 0 002 2z"/><path d="M12 9v13M5 13h14"/></svg>
+          <% } else if (occ.icon === 'wedding-cake') { %>
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l1.5 3h3l-2.5 2.5L15 11l-3-2-3 2 1-3.5L7.5 5h3z"/><path d="M8 22h8M6 22h12M9 22v-5a2 2 0 012-2h2a2 2 0 012 2v5M7 17h10v5"/></svg>
+          <% } else if (occ.icon === 'anniversary') { %>
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+          <% } else if (occ.icon === 'gifting') { %>
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/></svg>
+          <% } else if (occ.icon === 'custom') { %>
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l2 7h7l-5.5 4 2 7L12 16l-5.5 4 2-7L3 9h7z"/></svg>
+          <% } %>
+        </div>
+        <h3 class="occasion-card-name"><%= occ.name %></h3>
+      </a>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- ── Marquee Ticker Strip (signature brand moment) ── -->
+<div class="marquee-strip" aria-hidden="true">
+  <div class="marquee-track">
+    <!-- Two identical sets so the loop is seamless -->
+    <span class="marquee-item">Custom Cakes <span class="marquee-sep">◆</span></span>
+    <span class="marquee-item">Hand Piped <span class="marquee-sep">◆</span></span>
+    <span class="marquee-item">Made Fresh <span class="marquee-sep">◆</span></span>
+    <span class="marquee-item">Hyderabad <span class="marquee-sep">◆</span></span>
+    <span class="marquee-item">Wedding Cakes <span class="marquee-sep">◆</span></span>
+    <span class="marquee-item">Petit Gateaux <span class="marquee-sep">◆</span></span>
+    <span class="marquee-item">Whole Wheat Breads <span class="marquee-sep">◆</span></span>
+    <span class="marquee-item">To Order Only <span class="marquee-sep">◆</span></span>
+    <span class="marquee-item">Custom Cakes <span class="marquee-sep">◆</span></span>
+    <span class="marquee-item">Hand Piped <span class="marquee-sep">◆</span></span>
+    <span class="marquee-item">Made Fresh <span class="marquee-sep">◆</span></span>
+    <span class="marquee-item">Hyderabad <span class="marquee-sep">◆</span></span>
+    <span class="marquee-item">Wedding Cakes <span class="marquee-sep">◆</span></span>
+    <span class="marquee-item">Petit Gateaux <span class="marquee-sep">◆</span></span>
+    <span class="marquee-item">Whole Wheat Breads <span class="marquee-sep">◆</span></span>
+    <span class="marquee-item">To Order Only <span class="marquee-sep">◆</span></span>
+  </div>
+</div>
+
+<!-- Featured Products -->
+<section class="featured section" id="featured">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-kicker">
+        <span class="kicker">Featured Collection</span>
+        <div class="kicker-divider"><span class="kicker-diamond">◆</span></div>
+      </div>
+      <h2 class="section-title">A Little Something Sweet</h2>
+      <p class="section-subtitle">A curated selection from our catalogue. Send an enquiry for availability and pricing.</p>
+    </div>
+    <div class="featured-grid">
+      <% featured.forEach(function(product, i) { %>
+        <div class="reveal" data-delay="<%= (i + 1) * 100 %>">
+          <%- include('partials/product-card', { product: product }) %>
+        </div>
+      <% }) %>
+    </div>
+    <div class="featured-cta reveal">
+      <a href="/catalogue" class="btn btn-primary btn-lg">View Full Catalogue</a>
+    </div>
+  </div>
+</section>
+
+<!-- Categories Preview -->
+<section class="categories-preview section" id="categories-preview">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-kicker">
+        <span class="kicker">Our Specialties</span>
+        <div class="kicker-divider"><span class="kicker-diamond">◆</span></div>
+      </div>
+      <h2 class="section-title">Explore Our Range</h2>
+      <p class="section-subtitle">From custom cakes to wholesome breads — find what you're looking for.</p>
+    </div>
+    <div class="categories-preview-grid">
+      <% categories.forEach(function(cat, i) { %>
+        <div class="reveal" data-delay="<%= (i + 1) * 100 %>">
+          <%- include('partials/category-card', { category: cat }) %>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- ── Second Marquee Strip (between Categories and How It Works) ── -->
+<div class="marquee-strip" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="marquee-item">Eggless Options Available <span class="marquee-sep">◆</span></span>
+    <span class="marquee-item">All Made to Order <span class="marquee-sep">◆</span></span>
+    <span class="marquee-item">Flavours to Choose <span class="marquee-sep">◆</span></span>
+    <span class="marquee-item">Designed for Your Occasion <span class="marquee-sep">◆</span></span>
+    <span class="marquee-item">Artisanal Baking <span class="marquee-sep">◆</span></span>
+    <span class="marquee-item">Hyderabad Delivery <span class="marquee-sep">◆</span></span>
+    <span class="marquee-item">Eggless Options Available <span class="marquee-sep">◆</span></span>
+    <span class="marquee-item">All Made to Order <span class="marquee-sep">◆</span></span>
+    <span class="marquee-item">Flavours to Choose <span class="marquee-sep">◆</span></span>
+    <span class="marquee-item">Designed for Your Occasion <span class="marquee-sep">◆</span></span>
+    <span class="marquee-item">Artisanal Baking <span class="marquee-sep">◆</span></span>
+    <span class="marquee-item">Hyderabad Delivery <span class="marquee-sep">◆</span></span>
+  </div>
+</div>
+
+<!-- How It Works Preview -->
+<section class="how-preview section" id="how-preview">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-kicker">
+        <span class="kicker">The Journey</span>
+        <div class="kicker-divider"><span class="kicker-diamond">◆</span></div>
+      </div>
+      <h2 class="section-title">How It Works</h2>
+      <p class="section-subtitle">A simple path from discovery to pickup.</p>
+    </div>
+    <div class="how-preview-steps">
+      <div class="how-preview-step reveal" data-delay="100">
+        <div class="how-preview-step-number">1</div>
+        <h3>Explore</h3>
+        <p>Browse the catalogue and find something you love.</p>
+      </div>
+      <div class="how-preview-step reveal" data-delay="200">
+        <div class="how-preview-step-number">2</div>
+        <h3>Enquire</h3>
+        <p>Send us a message about availability and details.</p>
+      </div>
+      <div class="how-preview-step reveal" data-delay="300">
+        <div class="how-preview-step-number">3</div>
+        <h3>Discuss</h3>
+        <p>Talk through flavours, sizes, dates and pricing.</p>
+      </div>
+      <div class="how-preview-step reveal" data-delay="400">
+        <div class="how-preview-step-number">4</div>
+        <h3>Pick Up</h3>
+        <p>Collect your order from the bakery or agreed location.</p>
+      </div>
+    </div>
+    <div class="how-preview-cta reveal">
+      <a href="/how-it-works" class="btn btn-outline btn-lg">Learn More</a>
+    </div>
+  </div>
+</section>
+
+<!-- Final CTA -->
+<section class="final-cta section" id="final-cta">
+  <div class="container">
+    <div class="final-cta-box reveal">
+      <div class="section-kicker">
+        <span class="kicker">Get In Touch</span>
+        <div class="kicker-divider"><span class="kicker-diamond">◆</span></div>
+      </div>
+      <h2 class="final-cta-title">Ready to talk about your cake?</h2>
+      <p class="final-cta-text">Whether it's a birthday, wedding or just because — we'd love to help. Send us an enquiry and let's discuss your celebration.</p>
+      <div class="final-cta-buttons">
+        <a href="https://wa.me/<%= bakery.whatsapp %>?text=Hi%20The%20Crumb%20Co.%2C%20I%20would%20like%20to%20enquire%20about%20your%20cakes." class="btn btn-primary btn-lg" target="_blank" rel="noopener">
+          Send an Enquiry
+        </a>
+        <a href="/catalogue" class="btn btn-outline btn-lg">Browse Catalogue</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>
+<%- include('partials/whatsapp-button') %>
+
+<script src="/js/main.js"></script>
+<script src="/js/navigation.js"></script>
+<script src="/js/carousel.js"></script>

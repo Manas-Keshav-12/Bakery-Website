@@ -1,0 +1,52 @@
+<%- include('partials/head', { title: title, page: page }) %>
+<%- include('partials/navbar') %>
+
+<!-- Page Header -->
+<section class="page-header">
+  <div class="container">
+    <div class="section-kicker">
+      <span class="kicker">Help &amp; Advice</span>
+      <div class="kicker-divider"><span class="kicker-diamond">◆</span></div>
+    </div>
+    <h1 class="page-title">Frequently Asked Questions</h1>
+    <p class="page-subtitle">Answers to common questions about ordering and customising cakes from The Crumb Co.</p>
+  </div>
+</section>
+
+<!-- FAQ List -->
+<section class="faq-section section">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-kicker">
+        <span class="kicker">Common Questions</span>
+        <div class="kicker-divider"><span class="kicker-diamond">◆</span></div>
+      </div>
+      <h2 class="section-title">Everything You Need to Know</h2>
+    </div>
+
+    <div class="faq-list reveal">
+      <% faqs.forEach(function(faq, index) { %>
+        <%- include('partials/faq-item', { faq: faq, index: index }) %>
+      <% }) %>
+    </div>
+
+    <div class="faq-contact reveal">
+      <div class="section-kicker">
+        <span class="kicker">Still Have Questions?</span>
+        <div class="kicker-divider"><span class="kicker-diamond">◆</span></div>
+      </div>
+      <p>We're here to help — reach out directly.</p>
+      <a href="https://wa.me/<%= bakery.whatsapp %>?text=Hi%20The%20Crumb%20Co.%2C%20I%20have%20a%20question." class="btn btn-primary" target="_blank" rel="noopener">
+        Send an Enquiry
+      </a>
+      <a href="/contact" class="btn btn-outline">Contact Page</a>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>
+<%- include('partials/whatsapp-button') %>
+
+<script src="/js/main.js"></script>
+<script src="/js/navigation.js"></script>
+<script src="/js/faq.js"></script>

@@ -1,0 +1,141 @@
+<%- include('../partials/head', { title: title, page: page }) %>
+<%- include('../partials/navbar') %>
+
+<%
+  const priceDisplay = product.price ? '₹' + product.price : 'Price on enquiry';
+  const msg = encodeURIComponent(
+    'Hi The Crumb Co., I would like to enquire about ' + product.name +
+    '. My event date is [DATE] and I need approximately [SERVINGS] servings. ' +
+    'Could you please let me know the availability and pricing?'
+  );
+  const waLink = 'https://wa.me/' + bakery.whatsapp + '?text=' + msg;
+%>
+
+<!-- Breadcrumb -->
+<section class="product-breadcrumb">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/catalogue">Catalogue</a>
+      <span>/</span>
+      <a href="/catalogue/<%= product.category %>"><%= category ? category.name : 'Category' %></a>
+      <span>/</span>
+      <span><%= product.name %></span>
+    </nav>
+  </div>
+</section>
+
+<!-- Product Detail -->
+<section class="product-detail section">
+  <div class="container">
+    <div class="product-detail-grid">
+
+      <!-- Gallery -->
+      <div class="product-gallery reveal" data-delay="100">
+        <div class="product-gallery-main">
+          <img src="<%= product.gallery[0] %>" alt="<%= product.name %>" id="galleryMain" class="product-gallery-main-img">
+        </div>
+        <% if (product.gallery.length > 1) { %>
+        <div class="product-gallery-thumbs" role="tablist" aria-label="Product image gallery">
+          <% product.gallery.forEach(function(img, i) { %>
+          <button class="product-gallery-thumb<%= i === 0 ? ' active' : '' %>" data-src="<%= img %>" role="tab" aria-selected="<%= i === 0 ? 'true' : 'false' %>" aria-label="View image <%= i + 1 %>">
+            <img src="<%= img %>" alt="<%= product.name %> thumbnail <%= i + 1 %>" loading="lazy">
+          </button>
+          <% }) %>
+        </div>
+        <% } %>
+      </div>
+
+      <!-- Info -->
+      <div class="product-info reveal" data-delay="200">
+        <div class="section-kicker" style="align-items: flex-start;">
+          <span class="kicker"><%= category ? category.name : 'Artisanal Creation' %></span>
+          <div class="kicker-divider" style="margin: 2px 0 0;"><span class="kicker-diamond">◆</span></div>
+        </div>
+        <h1 class="product-info-name"><%= product.name %></h1>
+        <p class="product-info-description"><%= product.description %></p>
+
+        <div class="product-info-price">
+          <span class="product-info-price-label">Price</span>
+          <span class="product-info-price-value"><%= priceDisplay %></span>
+        </div>
+
+        <div class="product-info-details">
+          <div class="product-info-detail">
+            <h3>Flavours</h3>
+            <ul>
+              <% product.flavours.forEach(function(f) { %>
+              <li><%= f %></li>
+              <% }) %>
+            </ul>
+          </div>
+
+          <div class="product-info-detail">
+            <h3>Sizes</h3>
+            <ul>
+              <% product.sizes.forEach(function(s) { %>
+              <li><%= s %></li>
+              <% }) %>
+            </ul>
+          </div>
+
+          <div class="product-info-detail">
+            <h3>Servings</h3>
+            <p><%= product.servings %></p>
+          </div>
+
+          <div class="product-info-detail">
+            <h3>Availability</h3>
+            <p><%= product.availability %></p>
+          </div>
+
+          <div class="product-info-detail">
+            <h3>Dietary</h3>
+            <ul>
+              <% product.dietary.forEach(function(d) { %>
+              <li><%= d %></li>
+              <% }) %>
+            </ul>
+          </div>
+        </div>
+
+        <div class="product-info-cta">
+          <a href="<%= waLink %>" class="btn btn-primary btn-lg" target="_blank" rel="noopener">
+            Enquire Now
+          </a>
+        </div>
+
+        <p class="product-info-note">No online ordering. Send an enquiry to discuss availability, pricing and pickup.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Related Products -->
+<% if (related.length > 0) { %>
+<section class="related-products section">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-kicker">
+        <span class="kicker">You May Also Like</span>
+        <div class="kicker-divider"><span class="kicker-diamond">◆</span></div>
+      </div>
+      <h2 class="section-title">More from Our Range</h2>
+    </div>
+    <div class="catalogue-grid">
+      <% related.forEach(function(product, i) { %>
+        <div class="reveal" data-delay="<%= (i + 1) * 100 %>">
+          <%- include('../partials/product-card', { product: product }) %>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<%- include('../partials/footer') %>
+<%- include('../partials/whatsapp-button') %>
+
+<script src="/js/main.js"></script>
+<script src="/js/navigation.js"></script>
+<script src="/js/product-gallery.js"></script>

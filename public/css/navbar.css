@@ -1,0 +1,237 @@
+/* ===== Dark Premium Pill Navbar ===== */
+
+.navbar {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(var(--container-max), calc(100% - 32px));
+  height: 66px;
+  background: rgba(21, 16, 13, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 2px 24px rgba(0, 0, 0, 0.45);
+  z-index: 1000;
+  transition:
+    background    0.3s ease,
+    box-shadow    0.3s ease,
+    border-color  0.3s ease;
+}
+
+.navbar.scrolled {
+  background: rgba(21, 16, 13, 0.95);
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6);
+  border-color: var(--border-soft);
+}
+
+.navbar-container {
+  width: 100%;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 var(--space-3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+
+/* ── Logo ── */
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.navbar-logo:hover {
+  opacity: 0.8;
+}
+
+.navbar-logo-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Refined mark — dark-palette friendly */
+.navbar-logo-mark {
+  width: 32px;
+  height: 32px;
+}
+
+.navbar-logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.navbar-logo-name {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.navbar-logo-tag {
+  font-size: 0.6rem;
+  font-weight: 400;
+  color: var(--text-tertiary);
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+}
+
+/* ── Nav Links ── */
+.navbar-menu {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.navbar-link {
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0.4px;
+  color: var(--text-secondary);
+  position: relative;
+  padding: 6px 2px;
+  transition: color var(--transition-fast);
+}
+
+/* Expanding underline from center */
+.navbar-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 100%;
+  height: 1px;
+  background: var(--accent);
+  transform: translateX(-50%) scaleX(0);
+  transform-origin: center;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.navbar-link:hover::after,
+.navbar-link.active::after {
+  transform: translateX(-50%) scaleX(1);
+}
+
+.navbar-link:hover {
+  color: var(--text-primary);
+}
+
+.navbar-link.active {
+  color: var(--text-primary);
+  font-weight: 400;
+}
+
+/* ── Nav CTA Button ── */
+.navbar-cta {
+  margin-left: var(--space-1);
+  padding: 8px 20px;
+  font-size: 0.72rem;
+  letter-spacing: 1.8px;
+  border-radius: var(--radius-btn);
+}
+
+/* ── Mobile Hamburger ── */
+.navbar-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 26px;
+  height: 18px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: 1001;
+}
+
+.navbar-toggle-bar {
+  display: block;
+  width: 100%;
+  height: 1.5px;
+  background: var(--text-secondary);
+  border-radius: 1px;
+  transition:
+    transform        0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity          0.2s ease,
+    background-color 0.2s ease;
+}
+
+.navbar-toggle.open .navbar-toggle-bar:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+  background: var(--accent);
+}
+
+.navbar-toggle.open .navbar-toggle-bar:nth-child(2) {
+  opacity: 0;
+}
+
+.navbar-toggle.open .navbar-toggle-bar:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+  background: var(--accent);
+}
+
+/* ── Mobile Dropdown ── */
+@media (max-width: 991px) {
+  .navbar {
+    top: 12px;
+    width: calc(100% - 24px);
+    height: 60px;
+  }
+
+  .navbar-toggle {
+    display: flex;
+  }
+
+  .navbar-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    width: 100%;
+    background: rgba(21, 16, 13, 0.98);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 12px;
+    border: 1px solid var(--border-soft);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6);
+    flex-direction: column;
+    align-items: center;
+    padding: var(--space-5) var(--space-3);
+    gap: var(--space-2);
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+    pointer-events: none;
+    transition:
+      opacity    0.25s cubic-bezier(0.16, 1, 0.3, 1),
+      transform  0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .navbar-menu.open {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+
+  .navbar-link {
+    font-size: 0.95rem;
+    padding: 10px 0;
+    color: var(--text-secondary);
+  }
+
+  .navbar-cta {
+    margin-left: 0;
+    margin-top: var(--space-1);
+    width: 100%;
+    max-width: 220px;
+    text-align: center;
+  }
+}

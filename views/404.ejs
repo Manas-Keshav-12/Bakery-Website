@@ -1,0 +1,26 @@
+<%- include('partials/head', { title: title, page: page }) %>
+<%- include('partials/navbar') %>
+
+<section class="error-section">
+  <div class="container">
+    <div class="error-content reveal">
+      <div class="section-kicker">
+        <span class="kicker">Page Not Found</span>
+        <div class="kicker-divider"><span class="kicker-diamond">◆</span></div>
+      </div>
+      <div class="error-code">404</div>
+      <h1 class="error-title">This page wandered out of the oven.</h1>
+      <p class="error-text">The page you're looking for doesn't exist or has been moved. Let's get you back to something sweet.</p>
+      <div class="error-buttons">
+        <a href="/" class="btn btn-primary btn-lg">Back Home</a>
+        <a href="/catalogue" class="btn btn-outline btn-lg">Browse Catalogue</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>
+<%- include('partials/whatsapp-button') %>
+
+<script src="/js/main.js"></script>
+<script src="/js/navigation.js"></script>

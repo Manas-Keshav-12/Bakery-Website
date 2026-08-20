@@ -1,0 +1,26 @@
+<%
+  // Generate WhatsApp message for this product
+  const msg = encodeURIComponent(
+    'Hi The Crumb Co., I would like to enquire about ' + product.name +
+    '. My event date is [DATE] and I need approximately [SERVINGS] servings. ' +
+    'Could you please let me know the availability and pricing?'
+  );
+  const waLink = 'https://wa.me/' + bakery.whatsapp + '?text=' + msg;
+%>
+<article class="product-card" data-category="<%= product.category %>">
+  <a href="/product/<%= product.slug %>" class="product-card-image-link" aria-label="View details for <%= product.name %>">
+    <div class="product-card-image-wrap">
+      <img src="<%= product.image %>" alt="<%= product.name %>" class="product-card-image" loading="lazy">
+    </div>
+  </a>
+  <div class="product-card-body">
+    <h3 class="product-card-name">
+      <a href="/product/<%= product.slug %>"><%= product.name %></a>
+    </h3>
+    <p class="product-card-description"><%= product.description %></p>
+    <div class="product-card-actions">
+      <a href="/product/<%= product.slug %>" class="btn btn-outline btn-sm">View Details</a>
+      <a href="<%= waLink %>" class="btn btn-whatsapp btn-sm" target="_blank" rel="noopener">Enquire Now</a>
+    </div>
+  </div>
+</article>

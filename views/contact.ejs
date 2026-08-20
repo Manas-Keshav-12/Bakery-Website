@@ -1,0 +1,99 @@
+<%- include('partials/head', { title: title, page: page }) %>
+<%- include('partials/navbar') %>
+
+<!-- Page Header -->
+<section class="page-header">
+  <div class="container">
+    <div class="section-kicker">
+      <span class="kicker">Connect With Us</span>
+      <div class="kicker-divider"><span class="kicker-diamond">◆</span></div>
+    </div>
+    <h1 class="page-title">Contact</h1>
+    <p class="page-subtitle">Get in touch — we'd love to hear from you and discuss your cake order.</p>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section class="contact-section section">
+  <div class="container">
+    <div class="contact-grid">
+
+      <!-- Contact Info -->
+      <div class="contact-info reveal" data-delay="100">
+        <div class="section-kicker" style="align-items: flex-start;">
+          <span class="kicker">Location &amp; Inquiries</span>
+          <div class="kicker-divider" style="margin: 2px 0 0;"><span class="kicker-diamond">◆</span></div>
+        </div>
+        <h2>Reach Us</h2>
+
+        <div class="contact-info-item">
+          <div class="contact-info-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 015.19 12.7 19.79 19.79 0 012.12 4.08 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          </div>
+          <div>
+            <h3>Phone</h3>
+            <p><a href="tel:+<%= bakery.whatsapp %>"><%= bakery.phoneDisplay %></a></p>
+          </div>
+        </div>
+
+        <div class="contact-info-item">
+          <div class="contact-info-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+          </div>
+          <div>
+            <h3>Enquiries</h3>
+            <p><a href="https://wa.me/<%= bakery.whatsapp %>?text=Hi%20The%20Crumb%20Co.%2C%20I%20would%20like%20to%20enquire%20about%20your%20cakes." target="_blank" rel="noopener">Send us a message</a></p>
+          </div>
+        </div>
+
+        <div class="contact-info-item">
+          <div class="contact-info-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <h3>Address</h3>
+            <p><%= bakery.address.full %></p>
+            <a href="<%= bakery.mapsUrl %>" class="contact-info-map-link" target="_blank" rel="noopener">Get Directions &rarr;</a>
+          </div>
+        </div>
+
+        <div class="contact-info-item">
+          <div class="contact-info-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <div>
+            <h3>Opening Hours</h3>
+            <p><%= bakery.hours.display %></p>
+          </div>
+        </div>
+
+        <div class="contact-cta">
+          <a href="https://wa.me/<%= bakery.whatsapp %>?text=Hi%20The%20Crumb%20Co.%2C%20I%20would%20like%20to%20enquire%20about%20your%20cakes." class="btn btn-primary btn-lg" target="_blank" rel="noopener">
+            Send an Enquiry
+          </a>
+        </div>
+      </div>
+
+      <!-- Map -->
+      <div class="contact-map reveal" data-delay="200">
+        <iframe
+          src="https://www.google.com/maps?q=Aparna+Sarovar+Hyderabad+Telangana+500019&output=embed"
+          width="100%"
+          height="100%"
+          style="border:0"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="The Crumb Co. location on Google Maps">
+        </iframe>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>
+<%- include('partials/whatsapp-button') %>
+
+<script src="/js/main.js"></script>
+<script src="/js/navigation.js"></script>

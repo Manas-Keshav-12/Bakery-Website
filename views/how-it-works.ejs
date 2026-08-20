@@ -1,0 +1,120 @@
+<%- include('partials/head', { title: title, page: page }) %>
+<%- include('partials/navbar') %>
+
+<!-- Page Header -->
+<section class="page-header">
+  <div class="container">
+    <div class="section-kicker">
+      <span class="kicker">Ordering Guide</span>
+      <div class="kicker-divider"><span class="kicker-diamond">◆</span></div>
+    </div>
+    <h1 class="page-title">How It Works</h1>
+    <p class="page-subtitle">From discovery to pickup — a seamless artisanal journey.</p>
+  </div>
+</section>
+
+<!-- Steps -->
+<section class="how-section section">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-kicker">
+        <span class="kicker">Step By Step</span>
+        <div class="kicker-divider"><span class="kicker-diamond">◆</span></div>
+      </div>
+      <h2 class="section-title">Four Easy Steps</h2>
+      <p class="section-subtitle">How we take your idea from conversation to freshly baked creation.</p>
+    </div>
+
+    <div class="how-steps">
+      <div class="how-step reveal" data-delay="100">
+        <div class="how-step-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        </div>
+        <div>
+          <div class="how-step-number">Step 1</div>
+          <h3>Explore</h3>
+          <p>Browse our catalogue of customised cakes, wedding cakes, desserts, whole wheat breads and petit gateaux. Find something that catches your eye.</p>
+        </div>
+      </div>
+
+      <div class="how-step-connector"></div>
+
+      <div class="how-step reveal" data-delay="200">
+        <div class="how-step-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+        </div>
+        <div>
+          <div class="how-step-number">Step 2</div>
+          <h3>Enquire</h3>
+          <p>Send us a message about the product you're interested in. You can enquire from any product page or use the floating chat button.</p>
+        </div>
+      </div>
+
+      <div class="how-step-connector"></div>
+
+      <div class="how-step reveal" data-delay="300">
+        <div class="how-step-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <div>
+          <div class="how-step-number">Step 3</div>
+          <h3>Discuss</h3>
+          <p>We'll talk through the details — flavours, sizes, servings, pricing and your event date. Everything is confirmed before we begin baking.</p>
+        </div>
+      </div>
+
+      <div class="how-step-connector"></div>
+
+      <div class="how-step reveal" data-delay="400">
+        <div class="how-step-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div>
+          <div class="how-step-number">Step 4</div>
+          <h3>Visit &amp; Pick Up</h3>
+          <p>Collect your order from the bakery or an agreed pickup location. Please contact us before visiting to confirm availability and pickup details.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Important Note -->
+<section class="how-note section">
+  <div class="container">
+    <div class="how-note-box reveal">
+      <div class="section-kicker">
+        <span class="kicker">Visit Guidelines</span>
+        <div class="kicker-divider"><span class="kicker-diamond">◆</span></div>
+      </div>
+      <h3>Before You Visit</h3>
+      <p>The Crumb Co. is a home bakery. Please send an enquiry before visiting to confirm availability and arrange a pickup time. We don't have a walk-in store — all orders are made to order and collected by arrangement.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="final-cta section">
+  <div class="container">
+    <div class="final-cta-box reveal">
+      <div class="section-kicker">
+        <span class="kicker">Get Started</span>
+        <div class="kicker-divider"><span class="kicker-diamond">◆</span></div>
+      </div>
+      <h2 class="final-cta-title">Ready to start?</h2>
+      <p class="final-cta-text">Browse the catalogue or send us an enquiry directly.</p>
+      <div class="final-cta-buttons">
+        <a href="/catalogue" class="btn btn-primary btn-lg">Browse Catalogue</a>
+        <a href="https://wa.me/<%= bakery.whatsapp %>?text=Hi%20The%20Crumb%20Co.%2C%20I%20would%20like%20to%20enquire%20about%20your%20cakes." class="btn btn-outline btn-lg" target="_blank" rel="noopener">
+          Send an Enquiry
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>
+<%- include('partials/whatsapp-button') %>
+
+<script src="/js/main.js"></script>
+<script src="/js/navigation.js"></script>

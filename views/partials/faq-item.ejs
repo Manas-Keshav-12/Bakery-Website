@@ -1,0 +1,11 @@
+<div class="faq-item">
+  <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-<%= index %>" id="faq-question-<%= index %>">
+    <span class="faq-question-text"><%= faq.question %></span>
+    <span class="faq-question-icon" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+    </span>
+  </button>
+  <div class="faq-answer" id="faq-answer-<%= index %>" role="region" aria-labelledby="faq-question-<%= index %>" hidden>
+    <p class="faq-answer-text"><%= faq.answer %></p>
+  </div>
+</div>

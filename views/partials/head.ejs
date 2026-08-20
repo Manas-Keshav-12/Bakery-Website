@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= typeof title !== 'undefined' ? title : 'The Crumb Co.' %></title>
+  <meta name="description" content="The Crumb Co. is a home bakery in Hyderabad offering customised cakes, wedding cakes, desserts, whole wheat breads and petit gateaux. Enquire to order.">
+  <meta name="keywords" content="bakery Hyderabad, custom cakes Hyderabad, wedding cakes, desserts, whole wheat bread, petit gateaux, The Crumb Co.">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="The Crumb Co. | Home Bakery in Hyderabad">
+  <meta property="og:description" content="Beautiful cakes, made for meaningful moments. Explore cakes, desserts and custom creations from The Crumb Co.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="http://localhost:3000/">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Crumb Co. | Home Bakery in Hyderabad">
+  <meta name="twitter:description" content="Beautiful cakes, made for meaningful moments.">
+
+  <!-- Favicon — dark-palette mark -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%2315100D'/><circle cx='50' cy='56' r='28' fill='%231E1815' stroke='%23C9A961' stroke-width='2'/><circle cx='50' cy='46' r='18' fill='%23251E1A' stroke='%23C9A961' stroke-width='1.5'/><circle cx='43' cy='41' r='2.5' fill='%23C9A961'/><circle cx='57' cy='39' r='2.5' fill='%23C9A961'/><circle cx='50' cy='49' r='2.5' fill='%23C9A961'/></svg>">
+
+  <!-- Fonts: Fraunces (editorial serif) + Inter (geometric sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/navbar.css">
+  <% if (typeof page !== 'undefined' && page === 'home') { %><link rel="stylesheet" href="/css/home.css"><% } %>
+  <% if (typeof page !== 'undefined' && (page === 'catalogue' || page === 'category')) { %><link rel="stylesheet" href="/css/catalogue.css"><% } %>
+  <% if (typeof page !== 'undefined' && page === 'category') { %><link rel="stylesheet" href="/css/category.css"><% } %>
+  <% if (typeof page !== 'undefined' && page === 'product') { %><link rel="stylesheet" href="/css/product.css"><% } %>
+  <% if (typeof page !== 'undefined' && page === 'custom-cakes') { %><link rel="stylesheet" href="/css/custom-cakes.css"><% } %>
+  <% if (typeof page !== 'undefined' && page === 'how-it-works') { %><link rel="stylesheet" href="/css/how-it-works.css"><% } %>
+  <% if (typeof page !== 'undefined' && page === 'faq') { %><link rel="stylesheet" href="/css/faq.css"><% } %>
+  <% if (typeof page !== 'undefined' && page === 'contact') { %><link rel="stylesheet" href="/css/contact.css"><% } %>
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body class="<%= typeof page !== 'undefined' ? 'page-' + page : '' %>">

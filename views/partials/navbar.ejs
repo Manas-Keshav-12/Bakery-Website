@@ -1,0 +1,39 @@
+<header class="navbar" id="navbar">
+  <div class="navbar-container">
+    <a href="/" class="navbar-logo" aria-label="The Crumb Co. home">
+      <span class="navbar-logo-icon">
+        <svg class="navbar-logo-mark" width="32" height="32" viewBox="0 0 100 100" aria-hidden="true">
+          <rect width="100" height="100" rx="14" fill="#1E1815"/>
+          <circle cx="50" cy="56" r="28" fill="none" stroke="#C9A961" stroke-width="2.5"/>
+          <circle cx="50" cy="46" r="18" fill="none" stroke="#C9A961" stroke-width="1.5"/>
+          <circle cx="43" cy="41" r="2.8" fill="#C9A961"/>
+          <circle cx="57" cy="39" r="2.8" fill="#C9A961"/>
+          <circle cx="50" cy="49" r="2.8" fill="#C9A961"/>
+        </svg>
+      </span>
+      <span class="navbar-logo-text">
+        <span class="navbar-logo-name">The Crumb Co.</span>
+        <span class="navbar-logo-tag">Home Bakery · Hyderabad</span>
+      </span>
+    </a>
+
+    <button class="navbar-toggle" id="navbarToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navbarMenu">
+      <span class="navbar-toggle-bar"></span>
+      <span class="navbar-toggle-bar"></span>
+      <span class="navbar-toggle-bar"></span>
+    </button>
+
+    <nav class="navbar-menu" id="navbarMenu">
+      <a href="/" class="navbar-link">Home</a>
+      <a href="/about" class="navbar-link">About</a>
+      <a href="/catalogue" class="navbar-link">Catalogue</a>
+      <a href="/custom-cakes" class="navbar-link">Custom Cakes</a>
+      <a href="/how-it-works" class="navbar-link">How It Works</a>
+      <a href="/faq" class="navbar-link">FAQ</a>
+      <a href="/contact" class="navbar-link">Contact</a>
+      <a href="https://wa.me/<%= bakery.whatsapp %>?text=Hi%20The%20Crumb%20Co.%2C%20I%20would%20like%20to%20enquire%20about%20your%20cakes." class="btn navbar-cta" target="_blank" rel="noopener">
+        Enquire
+      </a>
+    </nav>
+  </div>
+</header>

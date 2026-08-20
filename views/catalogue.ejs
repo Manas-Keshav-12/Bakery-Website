@@ -1,0 +1,78 @@
+<%- include('partials/head', { title: title, page: page }) %>
+<%- include('partials/navbar') %>
+
+<!-- Page Header -->
+<section class="page-header">
+  <div class="container">
+    <div class="section-kicker">
+      <span class="kicker">Our Bakery</span>
+      <div class="kicker-divider"><span class="kicker-diamond">◆</span></div>
+    </div>
+    <h1 class="page-title">Catalogue</h1>
+    <p class="page-subtitle">Browse our handcrafted cakes, desserts and breads. Send an enquiry for availability and pricing.</p>
+  </div>
+</section>
+
+<!-- Category Filter -->
+<section class="catalogue-filter">
+  <div class="container">
+    <div class="catalogue-filter-buttons reveal" role="tablist" aria-label="Filter by category">
+      <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+      <% categories.forEach(function(cat) { %>
+      <button class="filter-btn" data-filter="<%= cat.slug %>" role="tab" aria-selected="false"><%= cat.shortName %></button>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- Products by Category -->
+<section class="catalogue-section section">
+  <div class="container">
+    <% productsByCategory.forEach(function(cat) { %>
+    <div class="catalogue-category-block" data-category="<%= cat.slug %>">
+      <div class="catalogue-category-header reveal">
+        <div class="section-kicker">
+          <span class="kicker"><%= cat.shortName %></span>
+          <div class="kicker-divider"><span class="kicker-diamond">◆</span></div>
+        </div>
+        <h2 class="catalogue-category-title"><%= cat.name %></h2>
+        <p class="catalogue-category-desc"><%= cat.description %></p>
+        <a href="/catalogue/<%= cat.slug %>" class="catalogue-category-link">View <%= cat.shortName %> only &rarr;</a>
+      </div>
+      <div class="catalogue-grid">
+        <% cat.products.forEach(function(product, i) { %>
+          <div class="reveal" data-delay="<%= (i % 3 + 1) * 100 %>">
+            <%- include('partials/product-card', { product: product }) %>
+          </div>
+        <% }) %>
+      </div>
+    </div>
+    <% }) %>
+  </div>
+</section>
+
+<!-- Final CTA -->
+<section class="final-cta section">
+  <div class="container">
+    <div class="final-cta-box reveal">
+      <div class="section-kicker">
+        <span class="kicker">Bespoke Creations</span>
+        <div class="kicker-divider"><span class="kicker-diamond">◆</span></div>
+      </div>
+      <h2 class="final-cta-title">Don't see exactly what you want?</h2>
+      <p class="final-cta-text">We make custom cakes too. Share your idea and let's create something special together.</p>
+      <div class="final-cta-buttons">
+        <a href="/custom-cakes" class="btn btn-primary btn-lg">Custom Cakes</a>
+        <a href="https://wa.me/<%= bakery.whatsapp %>?text=Hi%20The%20Crumb%20Co.%2C%20I%20would%20like%20to%20enquire%20about%20a%20custom%20cake." class="btn btn-outline btn-lg" target="_blank" rel="noopener">
+          Send an Enquiry
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>
+<%- include('partials/whatsapp-button') %>
+
+<script src="/js/main.js"></script>
+<script src="/js/navigation.js"></script>

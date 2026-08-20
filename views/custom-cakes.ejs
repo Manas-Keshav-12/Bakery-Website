@@ -1,0 +1,101 @@
+<%- include('partials/head', { title: title, page: page }) %>
+<%- include('partials/navbar') %>
+
+<!-- Page Header -->
+<section class="page-header custom-cakes-header">
+  <div class="container">
+    <div class="section-kicker">
+      <span class="kicker">Bespoke Designs</span>
+      <div class="kicker-divider"><span class="kicker-diamond">◆</span></div>
+    </div>
+    <h1 class="page-title">Your Idea. Your Cake.</h1>
+    <p class="page-subtitle">Custom cakes designed around your celebration and personal story.</p>
+  </div>
+</section>
+
+<!-- Custom Cake Process -->
+<section class="custom-process section">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-kicker">
+        <span class="kicker">The Process</span>
+        <div class="kicker-divider"><span class="kicker-diamond">◆</span></div>
+      </div>
+      <h2 class="section-title">How It Works</h2>
+      <p class="section-subtitle">From idea to pickup in four simple steps.</p>
+    </div>
+
+    <div class="custom-steps">
+      <div class="custom-step reveal" data-delay="100" data-step="1">
+        <div class="custom-step-number">1</div>
+        <h3>Share Your Idea</h3>
+        <p>Tell us about your celebration — the occasion, the theme, the vibe. Every detail helps us bring your vision to life.</p>
+      </div>
+      <div class="custom-step reveal" data-delay="200" data-step="2">
+        <div class="custom-step-number">2</div>
+        <h3>Send a Reference</h3>
+        <p>Share inspiration images or sketches. This helps us understand the style and design you're looking for.</p>
+      </div>
+      <div class="custom-step reveal" data-delay="300" data-step="3">
+        <div class="custom-step-number">3</div>
+        <h3>Discuss the Details</h3>
+        <p>We'll talk through flavours, sizes, servings, pricing and dates. Everything is confirmed before baking begins.</p>
+      </div>
+      <div class="custom-step reveal" data-delay="400" data-step="4">
+        <div class="custom-step-number">4</div>
+        <h3>Visit &amp; Pick Up</h3>
+        <p>Collect your cake from the bakery or an agreed pickup location. Please confirm details in advance.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Showcase -->
+<section class="custom-showcase section">
+  <div class="container">
+    <div class="custom-showcase-grid">
+      <div class="custom-showcase-image reveal" data-delay="100">
+        <img src="https://images.pexels.com/photos/3992376/pexels-photo-3992376.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Custom cake decorating at The Crumb Co." loading="lazy">
+      </div>
+      <div class="custom-showcase-text reveal" data-delay="200">
+        <div class="section-kicker" style="align-items: flex-start;">
+          <span class="kicker">Handcrafted Perfection</span>
+          <div class="kicker-divider" style="margin: 2px 0 0;"><span class="kicker-diamond">◆</span></div>
+        </div>
+        <h2>Made Just for You</h2>
+        <p>Every custom cake is unique. Whether it's a birthday, anniversary, wedding or a special surprise — we'll work with you to create something memorable.</p>
+        <ul class="custom-showcase-list">
+          <li>Choose your flavours</li>
+          <li>Choose your size and servings</li>
+          <li>Share your design inspiration</li>
+          <li>Discuss pricing and availability</li>
+          <li>Eggless options available on request</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="custom-cta section">
+  <div class="container">
+    <div class="final-cta-box reveal">
+      <div class="section-kicker">
+        <span class="kicker">Custom Enquiries</span>
+        <div class="kicker-divider"><span class="kicker-diamond">◆</span></div>
+      </div>
+      <h2 class="final-cta-title">Start a Custom Cake Enquiry</h2>
+      <p class="final-cta-text">Send us a message with your idea and we'll take it from there.</p>
+      <a href="https://wa.me/<%= bakery.whatsapp %>?text=Hi%20The%20Crumb%20Co.%2C%20I%20would%20like%20to%20enquire%20about%20a%20custom%20cake.%20My%20idea%20is%20%5BDESCRIBE%20YOUR%20IDEA%5D%2C%20event%20date%20is%20%5BDATE%5D%2C%20and%20I%20need%20approximately%20%5BSERVINGS%5D%20servings." class="btn btn-primary btn-lg" target="_blank" rel="noopener">
+        Send an Enquiry
+      </a>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>
+<%- include('partials/whatsapp-button') %>
+
+<script src="/js/main.js"></script>
+<script src="/js/navigation.js"></script>
+<script src="/js/whatsapp.js"></script>
