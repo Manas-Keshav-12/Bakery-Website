@@ -1,6 +1,6 @@
-# Bake.A.Tude — Home Bakery Website
+# The Crumb Co — Home Bakery Website
 
-A premium, responsive website for **Bake.A.Tude**, a home bakery in Hyderabad.
+A premium, responsive website for **The Crumb Co.**, a home bakery in Hyderabad.
 
 Built with **Node.js, Express.js, EJS, HTML, CSS, and vanilla JavaScript**.
 
